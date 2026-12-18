@@ -60,18 +60,14 @@ h2{font-size:clamp(36px,4vw,60px);margin:14px 0 36px}
 .card{display:flex;flex-direction:column;transition:border-color .2s}
 .card:hover{border-color:#ff494690}
 .poster{display:block;width:100%;padding:7% 7% 0;aspect-ratio:1.76;overflow:hidden;background:linear-gradient(115deg,#336f66,#72afa6)}
-.poster img,.poster .mock{display:block;width:100%;border-radius:9px 9px 0 0;box-shadow:0 12px 32px #0006}
+.poster img{display:block;width:100%;border-radius:9px 9px 0 0;box-shadow:0 12px 32px #0006}
 .card:nth-child(2) .poster{background:linear-gradient(120deg,#99b0a2,#415949)}
-.card:nth-child(3) .poster{background:linear-gradient(120deg,#7458ad,#b9a3df)}
-.card:nth-child(4) .poster{background:linear-gradient(120deg,#c97243,#f4c597)}
+.card:nth-child(3) .poster{background:linear-gradient(120deg,#c97243,#f4c597)}
 .copy,.panel{display:block;padding:28px;width:100%}
 .card strong,h3{font-size:clamp(24px,2.4vw,34px)}
 .arrow{font-size:24px;color:var(--red)}
 .desc,p,li{color:var(--gray)}
 .desc{display:block;margin-top:12px}
-.mock{display:block;background:#22212c;padding:5%;aspect-ratio:1.5;font-size:clamp(10px,1.3vw,18px)}
-.mock>span{display:flex;justify-content:space-between;border-top:1px solid #fff3;padding:4% 0}
-.mock b{display:block;margin-bottom:6%;color:#dbccff}
 .triple{grid-template-columns:repeat(3,1fr)}
 .panel{display:flex;flex-direction:column;align-items:start;gap:22px}
 .panel ul{padding-left:20px;margin:0 0 auto}
@@ -101,6 +97,10 @@ dialog h2{margin:0;font-size:clamp(24px,4vw,34px)}
 #caption{font-size:14px;text-align:center}
 .inside .row,.inside p{margin:16px 0}
 [hidden]{display:none!important}
+@media(min-width:841px){
+.card:nth-child(3):last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+.card:nth-child(3):last-child .poster{padding:3.5% 3.5% 0}
+}
 @media(max-width:1000px){
 nav{gap:17px}.demo{padding:20px}.actions .btn{padding:12px}.triple{grid-template-columns:1fr}.course{grid-template-columns:1fr 2fr auto}}
 @media(max-width:840px){
@@ -112,10 +112,8 @@ h1{font-size:clamp(31px,9vw,63px)}
 .grid{grid-template-columns:1fr}
 .course,.step{grid-template-columns:1fr;gap:9px}
 section.wrap,#contact{padding:48px 0}
-.mock{font-size:clamp(10px,2.6vw,18px)}
 .copy{padding:22px}
 #shot img{min-width:620px}
-#shot .mock{font-size:14px}
 .inside,dialog .top{padding:14px}
 }
 @media(max-width:490px){
@@ -165,7 +163,7 @@ nav{font-size:12px}.demo small{letter-spacing:0}
 <a class="course" href="https://stepik.org/a/300261" target="_blank" rel="noopener"><small>Инструменты</small><b>Google Таблицы с нуля до скриптов и автоматизации | Аналог Excel</b><span>На Stepik →</span></a>
 <a class="course" href="https://stepik.org/a/249559" target="_blank" rel="noopener"><small>Управление</small><b>Как управлять сложными сотрудниками</b><span>На Stepik →</span></a>
 <a class="course" href="https://stepik.org/course/250800/promo" target="_blank" rel="noopener"><small>Финансы</small><b>Финансовая грамотность (для начинающих)</b><span>На Stepik →</span></a>
-<a class="btn all" href="https://dequintalegione-boop.github.io/legion-academy/" target="_blank" rel="noopener">Все курсы →</a>
+<a class="btn primary all" href="https://dequintalegione-boop.github.io/legion-academy/" target="_blank" rel="noopener">Сайт Legion Academy <span aria-hidden="true">→</span></a>
 </section>
 <section class="wrap" id="process">
 <div class="kicker">Этапы работы</div><h2>Как проходит заказ</h2>
@@ -200,16 +198,13 @@ const $ = id => document.getElementById(id);
 const projects = [
  ['BuildBook','Учёт сборок ПК, комплектующих и расходов.','Сводка показывает оборот и прибыль. На складе видны детали, а в разделе сборок — компьютеры в работе и на продаже.','Внесите комплектующие на склад, создайте сборку и добавьте в неё детали. После продажи проверьте результат в сводке.','Buildbook',['Сводка за месяц','Список сборок и фильтры']],
  ['Nexora','Личный планировщик задач, привычек и целей.','Главная страница объединяет план дня и статистику. В календаре видно, как распределены дела по неделе.','Создайте задачу, назначьте время и откройте календарь. Отмечайте готовые дела и следите за прогрессом на главной.','Nexora',['Обзор дня','Недельный календарь']],
- ['Контур','Учебная мини-CRM и трекер задач для команды.','Помогает связать обращение клиента с задачами команды и видеть, что ещё в работе. Проект закрыт. Здесь показаны только схемы с вымышленными данными.','Пример работы в команде — зафиксировать заявку, назначить ответственного и обновлять статус задачи по мере выполнения.','',['Схема заявок','Схема задач']],
  ['Дневник тренировок','Запись занятий и отслеживание прогресса.','В дневнике есть программы занятий, библиотека упражнений, история и раздел прогресса. Записи хранятся на устройстве.','Начните пустую тренировку или выберите программу. Добавьте упражнения, запишите подходы и завершите занятие, чтобы сравнить результаты в истории.','personal-training-diary',['Главная страница','Библиотека упражнений']]
 ];
-const mock = i => '<span class="mock"><b>Контур · Схема · Вымышленные данные</b>'+
- (i?['Собрать материалы','Нарисовать макет','Уточнить сроки']:['Студия «Пример»','Магазин «Образец»','ООО «Демо»']).map((v,j)=>'<span>'+v+'<em>'+['Готово','В работе','Новая'][j]+'</em></span>').join('')+'</span>';
 const modal=document.querySelector('dialog');
 let active, slide;
 function picture(project,i){
  const key=project[4];
- return key?'<img alt="'+project[5][i]+'" src="data:image/webp;base64,'+images[key+(i?'2':'')]+'">':mock(i);
+ return '<img alt="'+project[5][i]+'" src="data:image/webp;base64,'+images[key+(i?'2':'')]+'">';
 }
 function display(i){
  slide=(i+2)%2;
